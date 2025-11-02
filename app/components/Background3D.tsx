@@ -25,26 +25,26 @@ function AnimatedStars() {
 
   return (
     <>
-      {/* طبقة النجوم الكبيرة - براقة */}
+      {/* طبقة النجوم الكبيرة - براقة وواضحة */}
       <Stars 
         ref={starsRef1}
         radius={400}
         depth={100}
-        count={1500}
-        factor={7}
+        count={2000}
+        factor={10}
         saturation={0}
         fade={false}
         speed={1.2}
       />
-      {/* طبقة النجوم الصغيرة - للتكامل */}
+      {/* طبقة النجوم المتوسطة - للتكامل */}
       <Stars 
         ref={starsRef2}
         radius={500}
         depth={150}
-        count={2000}
-        factor={4}
+        count={2500}
+        factor={6}
         saturation={0}
-        fade
+        fade={false}
         speed={0.8}
       />
     </>
@@ -70,9 +70,9 @@ export default function Background3D() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 bg-black">
       <Canvas 
-        dpr={[1, 2]} 
+        dpr={[1, 2.5]} 
         camera={{ position: [0, 0, 1], fov: 75 }}
-        gl={{ antialias: true, alpha: false }}
+        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       >
         <Scene />
       </Canvas>
